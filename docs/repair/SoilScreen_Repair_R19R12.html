@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>SoilScreen Repair — finite archive planning</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#19383c;font:15px/1.55 system-ui,sans-serif}header{background:#163c43;color:#fff;padding:28px max(20px,calc((100vw - 1050px)/2))}header h1{margin:0 0 6px;font-size:30px}header p{margin:0;color:#d6e4e5}main{max-width:1100px;margin:24px auto;padding:0 20px}section{background:white;border:1px solid #d8e2df;border-radius:12px;padding:22px;margin:0 0 18px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}label{display:block;font-weight:600;margin-bottom:6px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #aebfbd;border-radius:6px;padding:9px;background:white;color:#19383c}input[type=file]{padding:6px}textarea{font:13px/1.45 ui-monospace,monospace;min-height:150px;resize:vertical;direction:ltr}button{cursor:pointer;border:1px solid #2c6268;border-radius:6px;background:#245b63;color:white;padding:9px 15px}button.secondary{color:#23474a;background:#edf3f1;border-color:#c6d4d1}button[disabled]{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c58b45;outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}.hint{color:#50686b;font-size:13px}.notice{border-left:4px solid #b78950;padding:8px 13px;background:#fbf7ee;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #dce5e3;padding:10px 8px;text-align:left;vertical-align:top}th{background:#edf3f1;color:#34555a}td.number{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow:auto}.status{font-size:14px;letter-spacing:.03em;font-weight:700}.summary{font-size:18px;font-weight:600}details{margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font-size:12px;background:#f3f6f5;padding:12px;border-radius:6px}.error{color:#a4262a}footer{color:#52696b;font-size:12px;padding:12px 0 32px}[hidden]{display:none!important}
+</style></head><body><header><h1>SoilScreen Repair</h1><p>Reference-archive design repair · Exact finite selection · R19R12</p></header><main>
+<section><h2>1. Input / البيانات</h2><p>Import a complete reference archive. Required columns: <code>id,group,score</code>; optional <code>cap</code> (same value for each record of a group), <code>selected</code> (0/1 reference list) and fixed binary <code>target_*</code> flags. Higher scores are selected first. D is the union of the declared targets.</p><p class="hint" lang="ar" dir="rtl">أدخل بيانات مرجعية مكتملة، مع معرف العينة والمجموعة والقياس المغناطيسي، وأعلام الأهداف الكيميائية الثابتة 0 أو 1. إذا لم تتوافر الكيمياء، احذف أعمدة الأهداف؛ ستظهر قائمة مرشحة فقط، دون شهادة استرجاع.</p><div class="grid"><div><label for="file">Load local CSV</label><input type="file" id="file" accept=".csv,text/csv"></div><div><label>Example</label><button id="demo" class="secondary">Restore synthetic example</button></div></div><label for="data" style="margin-top:12px">CSV records (synthetic example initially)</label><textarea id="data" spellcheck="false"></textarea></section>
+<section><h2>2. Plan / خطة الفحص</h2><div class="grid"><div><label for="cap">Default cap per group</label><input id="cap" type="number" min="1" step="1" value="1"></div><div><label for="goal">Required recovery (%)</label><input id="goal" type="number" min="1" max="100" step="1" value="80"></div><div><label for="budget">Assay count / limit</label><input id="budget" type="number" min="1" step="1" value="5"></div></div><label for="mode" style="margin-top:12px">Repair question</label><select id="mode"><option value="ideal">Localized cap repair — chemistry-known ideal</option><option value="policy">Localized cap repair — retain high-first ranking</option><option value="swap">Minimum list replacements — fixed cap and exact count</option></select><p class="hint">All groups must be represented. The cap-repair frontier reports nondominated (B,E,A) triples without weighted priorities; B is the number of assays, E is the number of relaxed groups, and A is the total number of additional used slots. The budget is a planning limit for frontier display, and an exact count for swaps. In swap mode a supplied selected column takes precedence over the default magnetic list.</p><div class="notice"><strong>Scope:</strong> Full reference chemistry is required to choose exceptions or replacements. These are retrospective planning benchmarks, not predictions of unmeasured chemistry, certified environmental safety, or repeated-look stopping decisions. Score ties use the declared ID order; raw chemical ties and unknown labels are not solved in this prototype.</div><div class="actions"><button id="run">Compute repair</button><button id="save" class="secondary" disabled>Export result JSON</button></div></section>
+<section aria-live="polite" id="results"><h2>3. Decision / النتيجة</h2><p class="hint">Compute a plan to see verified witnesses or a reason for withholding.</p></section><footer>Offline, local computation. Maximum 2,000 rows for candidate generation; exact repair up to 200 rows, 8 fixed target columns, and group size 12 for unrestricted/swap enumeration. A transition or state limit yields HOLD. No network requests, no new measurements, no cost or risk assumptions.</footer></main><script>
+/* SoilScreen Repair: exact finite-archive planning; fixed binary targets only.
+ * Deterministic score order (numeric value, ID ascending); no inference of chemistry.
+ * The engine is also usable from Node for deterministic testing. */
+'use strict';
+const DEFAULT_LIMIT=3000000;
+function cmpId(a,b){return a.id<b.id?-1:a.id>b.id?1:0;}
+function order(a,b){return b.score-a.score||cmpId(a,b);}
+function parseCSV(s){
+ const rows=[];let row=[],v='',q=false,after=false;
+ for(let i=0;i<s.length;i++){
+  const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++;}else if(c==='"'){q=false;after=true;}else v+=c;continue;}
+  if(c==='"'){if(v!==''||after)throw Error('Malformed CSV quote');q=true;continue;}
+  if(c===','||c==='\n'||c==='\r'){row.push(v.trim());v='';after=false;if(c!==','){if(c==='\r'&&s[i+1]==='\n')i++;if(row.some(x=>x!==''))rows.push(row);row=[];}}else{if(after&&c.trim()!=='')throw Error('Malformed CSV after quote');v+=c;}
+ }
+ if(q)throw Error('Unclosed quote');row.push(v.trim());if(row.some(x=>x!==''))rows.push(row);
+ if(rows.length<2)throw Error('Need a header and records');const h=rows.shift();h[0]=h[0].replace(/^\uFEFF/,'');if(new Set(h).size!==h.length)throw Error('Duplicate column');
+ if(rows.some(r=>r.length!==h.length))throw Error('CSV column count mismatch');
+ for(const k of ['id','group','score'])if(!h.includes(k))throw Error('Missing '+k);
+ const metals=h.filter(x=>x.startsWith('target_'));if(metals.length>8)throw Error('At most 8 target columns');if(metals.includes('target_D'))throw Error('D is derived automatically; omit target_D');
+ const rec=rows.map((r,i)=>{const o=Object.fromEntries(h.map((k,j)=>[k,r[j]]));if(!o.id||!o.group||!o.score||!Number.isFinite(Number(o.score)))throw Error('Invalid ID/group/score at record '+(i+1));
+  if(metals.some(k=>!['0','1'].includes(o[k])))throw Error('Every target flag must be 0 or 1; remove all target columns if chemistry is unknown');
+  if(h.includes('selected')&&!['0','1'].includes(o.selected))throw Error('selected must be 0 or 1');
+  if(h.includes('cap')&&(!/^\d+$/.test(o.cap)||Number(o.cap)<1||!Number.isSafeInteger(Number(o.cap))))throw Error('cap must be a positive integer');
+  const t=metals.map(k=>Number(o[k]));if(t.length)t.push(Number(t.some(x=>x)));return {id:o.id,group:o.group,score:Number(o.score),t,i,cap:h.includes('cap')?Number(o.cap):null,selected:h.includes('selected')?Number(o.selected):null};});
+ if(new Set(rec.map(r=>r.id)).size!==rec.length)throw Error('IDs must be unique');if(rec.length>2000)throw Error('At most 2,000 records');
+ return {rec,labels:metals.length?[...metals.map(x=>x.slice(7)),'D']:[],hasSelected:h.includes('selected')};
+}
+function prepare(data,c,goal){
+ if(!Number.isInteger(c)||c<1||!Number.isInteger(goal)||goal<1||goal>100)throw Error('Invalid cap or percentage');
+ const groups=new Map();for(const r of data.rec){if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(r);}
+ const gs=[...groups].map(([name,rows])=>{if(new Set(rows.map(r=>r.cap)).size!==1)throw Error('cap must agree within each group');return {name,rows:[...rows].sort(order),cap:Math.min(rows.length,rows[0].cap??c)};});
+ const totals=data.labels.map((_,j)=>data.rec.reduce((s,r)=>s+r.t[j],0));if(totals.some(t=>t===0))throw Error('Zero-target objectives cannot establish recovery; remove them or define a positive target');
+ const quotas=totals.map(t=>Math.ceil(goal*t/100));return {data,gs,totals,quotas,limits:totals.map((t,j)=>t-quotas[j]),n:data.rec.length,m:gs.length};
+}
+function bits(rows){let b=0n;for(const r of rows)b|=1n<<BigInt(r.i);return b;}
+function has(b,i){return Boolean(b&(1n<<BigInt(i)));}
+function select(p,caps,B){const capacity=caps.reduce((a,b)=>a+b,0);if(B<p.m||B>capacity)return null;const base=p.gs.map(g=>g.rows[0]);const extra=p.gs.flatMap((g,j)=>g.rows.slice(1,caps[j])).sort(order);return bits([...base,...extra.slice(0,B-p.m)]);}
+function counts(p,b){return p.gs.map(g=>g.rows.reduce((s,r)=>s+Number(has(b,r.i)),0));}
+function hits(p,b){return p.totals.map((_,j)=>p.data.rec.reduce((s,r)=>s+(has(b,r.i)?r.t[j]:0),0));}
+function detail(p,b){const ks=counts(p,b),B=ks.reduce((a,b)=>a+b,0),A=ks.reduce((s,k,j)=>s+Math.max(0,k-p.gs[j].cap),0),E=ks.reduce((s,k,j)=>s+Number(k>p.gs[j].cap),0);return {B,E,A,counts:ks,caps:ks.map((k,j)=>Math.max(k,p.gs[j].cap)),changes:p.gs.flatMap((g,j)=>ks[j]>g.cap?[`${g.name}: ${g.cap} → ${ks[j]}`]:[]),ids:p.data.rec.filter(r=>has(b,r.i)).map(r=>r.id),hits:hits(p,b)};}
+function dominates(a,b){return a.B<=b.B&&a.E<=b.E&&a.A<=b.A;}
+function nondom(items){const out=[];for(const x of items.sort((a,b)=>a.B-b.B||a.E-b.E||a.A-b.A)){if(!out.some(y=>dominates(y,x)))out.push(x);}return out;}
+function solve(data,{cap=2,goal=80,budget,mode='ideal',limit=DEFAULT_LIMIT}={}){
+ const p=prepare(data,cap,goal);if(!Number.isInteger(budget)||budget<1||budget>p.n)throw Error('Invalid assay count');
+ const caps=p.gs.map(g=>g.cap),baseline=select(p,caps,budget);const common={n:p.n,m:p.m,labels:p.data.labels,totals:p.totals,quotas:p.quotas,budget,capacity:caps.reduce((a,b)=>a+b,0)};
+ if(!p.totals.length)return {...common,status:'CANDIDATE_ONLY',candidate:baseline===null?null:detail(p,baseline),reason:'No reference target flags; recovery and cap repair cannot be certified.'};
+ if(!['ideal','policy','swap'].includes(mode))throw Error('Unknown mode');
+ let ref=baseline;if(mode==='swap'&&data.hasSelected)ref=bits(data.rec.filter(r=>r.selected));
+ if(mode==='swap'){
+  if(ref===null)return {...common,status:'BASELINE_INFEASIBLE',reason:'Requested exact count cannot cover groups under the baseline caps.'};
+  const z=detail(p,ref);if(z.B!==budget||z.counts.some((k,j)=>k<1||k>caps[j]))throw Error('Reference list violates exact count or group limits');
+ }
+ if(p.n>200||p.gs.some(g=>g.rows.length>12&&mode!=='policy'))return {...common,status:'HOLD',reason:'Exact solver work domain exceeded (200 records; max group size 12 for unrestricted repair).'};
+ let work=0,peak=1;function tick(){if(++work>limit)throw Error('WORK_LIMIT');}
+ function local(g,j,maxCount=null){const r=g.rows,gm=bits(r),gt=p.totals.map((_,k)=>r.reduce((s,x)=>s+x.t[k],0)),out=new Map();
+  const add=(sel)=>{tick();const k=sel.length,sm=bits(sel),mis=gt.map((t,a)=>t-sel.reduce((s,x)=>s+x.t[a],0));if(mis.some((v,a)=>v>p.limits[a]))return;const e=Number(k>g.cap),a=Math.max(0,k-g.cap),loss=mode==='swap'?sel.reduce((s,x)=>s+Number(!has(ref,x.i)),0):0;const key=[...mis,k,e,a,loss].join(',');if(!out.has(key))out.set(key,{mis,k,e,a,loss,sm});};
+  if(mode==='policy'){for(let k=Math.min(g.cap,maxCount);k<=maxCount;k++)add(r.slice(0,k));}
+  else{const hi=mode==='swap'?g.cap:r.length;for(let mask=1;mask<(1<<r.length);mask++){const sel=[];for(let a=0;a<r.length;a++)if(mask>>a&1)sel.push(r[a]);if(sel.length<=hi)add(sel);}}
+  return [...out.values()];}
+ function dp(maxCounts=null){const loc=p.gs.map((g,j)=>local(g,j,maxCounts?maxCounts[j]:null)).sort((a,b)=>a.length-b.length);if(loc.some(a=>!a.length))return [];
+  const zero=p.totals.map(()=>0);let d=new Map([['0',{mis:zero,B:0,E:0,A:0,loss:0,mask:0n}]]);
+  for(const opts of loc){const nd=new Map();for(const s of d.values())for(const o of opts){tick();const mis=s.mis.map((x,j)=>x+o.mis[j]),B=s.B+o.k,E=s.E+o.e,A=s.A+o.a,loss=s.loss+o.loss;if(mis.some((v,j)=>v>p.limits[j])||(mode==='swap'&&B>budget))continue;const key=[...mis,...(mode==='swap'?[B]:[E,A])].join(',');const old=nd.get(key);if(!old||(mode==='swap'?loss<old.loss:B<old.B))nd.set(key,{mis,B,E,A,loss,mask:s.mask|o.sm});}d=nd;peak=Math.max(peak,d.size);if(d.size>100000)throw Error('WORK_LIMIT');if(!d.size)break;}
+  return [...d.values()];}
+ try{
+  if(mode==='swap'){const f=dp().filter(s=>s.B===budget).sort((a,b)=>a.loss-b.loss);if(!f.length)return {...common,status:'INFEASIBLE',reason:'No same-count list can satisfy all fixed targets and baseline caps.',work,peak,reference:detail(p,ref)};const w=f[0];return {...common,status:'EXACT_REFERENCE',work,peak,swaps:w.loss,reference:detail(p,ref),repaired:detail(p,w.mask),remove:p.data.rec.filter(r=>has(ref,r.i)&&!has(w.mask,r.i)).map(r=>r.id),add:p.data.rec.filter(r=>!has(ref,r.i)&&has(w.mask,r.i)).map(r=>r.id)};}
+  let all=new Map();const add=(s)=>{const k=[s.B,s.E,s.A].join(',');if(!all.has(k))all.set(k,s);};
+  if(mode==='ideal')dp().forEach(add);else{const ex=p.gs.flatMap(g=>g.rows.slice(1)).sort(order),mx=p.gs.map(()=>1),idx=new Map(p.gs.map((g,j)=>[g.name,j]));for(let cut=0;cut<=ex.length;cut++){if(cut)mx[idx.get(ex[cut-1].group)]++;for(const s of dp(mx))add(s);}}
+  const frontier=nondom([...all.values()]).map(s=>{const d=detail(p,s.mask);if(d.hits.some((v,j)=>v<p.quotas[j]))throw Error('Internal witness failure');if(mode==='policy'&&select(p,d.caps,d.B)!==s.mask)throw Error('Internal policy witness failure');return d;});
+  return {...common,status:'EXACT_REFERENCE',mode,work,peak,frontier,baseline:baseline===null?null:detail(p,baseline),within_budget:frontier.filter(x=>x.B<=budget).length};
+ }catch(e){if(e.message==='WORK_LIMIT')return {...common,status:'HOLD',reason:'Exact work limit reached; no partial optimum is reported.'};throw e;}
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={parseCSV,prepare,solve,detail,select,hits};
+
+const $=id=>document.getElementById(id);let last=null;
+function el(tag,text,parent,cls){const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;if(parent)parent.append(a);return a;}
+function table(parent,headers,rows){const wrap=el('div',undefined,parent,'scroll'),t=el('table',undefined,wrap),tr=el('tr',undefined,el('thead',undefined,t));for(const x of headers)el('th',x,tr);const body=el('tbody',undefined,t);for(const r of rows){const tr=el('tr',undefined,body);for(const x of r)el('td',String(x),tr);}}
+function showWitness(parent,d,r,label){const q=el('details',undefined,parent);el('summary',label+' — '+d.B+' assays',q);el('p','Exceptions: '+(d.changes.join('; ')||'none'),q);if(r.labels.length)table(q,['Objective','Required','Recovered','Total'],r.labels.map((x,i)=>[x,r.quotas[i],d.hits[i],r.totals[i]]));el('pre',d.ids.join(', '),q);}
+function clear(){last=null;$('save').disabled=true;}
+function render(r){const p=$('results');p.replaceChildren();el('h2','3. Decision / النتيجة',p);el('div',r.status,p,'status');el('p',`${r.n} eligible records · ${r.m} groups · original capacity ${r.capacity} · requested ${r.budget}`,p,'hint');if(r.reason)el('p',r.reason,p,'notice');
+ if(r.candidate)showWitness(p,r.candidate,r,'Candidate list (no recovery claim)');
+ if(r.status==='CANDIDATE_ONLY'&&!r.candidate)el('p','The requested count is outside the full-group baseline capacity. Change the count or caps; chemistry recovery remains unknown.',p);
+ if(r.frontier){el('p',r.within_budget?`${r.within_budget} nondominated option(s) fit the requested limit.`:'No exact-reference repair fits the requested budget. Review the higher-count options below.',p,'summary');table(p,['B · assays','E · groups','A · slots','Within limit','Exceptions'],r.frontier.map(d=>[d.B,d.E,d.A,d.B<=r.budget?'Yes':'No',d.changes.join('; ')||'None']));for(const d of r.frontier)showWitness(p,d,r,`Witness (${d.B}, ${d.E}, ${d.A})`);}
+ if(r.repaired){el('p',`${r.swaps} minimum replacement(s) before assays.`,p,'summary');table(p,['Objective','Required','Original','Repaired','Total'],r.labels.map((x,i)=>[x,r.quotas[i],r.reference.hits[i],r.repaired.hits[i],r.totals[i]]));el('h3','Remove',p);el('pre',r.remove.join(', ')||'None',p);el('h3','Add',p);el('pre',r.add.join(', ')||'None',p);showWitness(p,r.repaired,r,'Repaired list');}
+ if(r.reference&&!r.repaired)showWitness(p,r.reference,r,'Original list');if(r.work!==undefined)el('p',`Exact DP: ${r.work.toLocaleString()} transitions/local choices; peak ${r.peak.toLocaleString()} states.`,p,'hint');}
+const DEMO="id,group,score,target_Mn,target_Zn\nA1,A,9,1,0\nA2,A,8,0,1\nA3,A,2,1,0\nB1,B,10,0,1\nB2,B,6,0,1\nC1,C,7,1,0\nC2,C,3,0,0\n";
+function reset(){clear();$('data').value=DEMO;$('cap').value=1;$('goal').value=80;$('budget').value=5;$('mode').value='ideal';}
+$('demo').onclick=reset;$('file').onchange=async()=>{if($('file').files[0]){clear();$('data').value=await $('file').files[0].text();}};
+for(const i of ['data','cap','goal','budget','mode'])$(i).addEventListener('input',clear);
+$('run').onclick=()=>{clear();try{const d=parseCSV($('data').value);last=solve(d,{cap:Number($('cap').value),goal:Number($('goal').value),budget:Number($('budget').value),mode:$('mode').value});render(last);$('save').disabled=false;}catch(e){const p=$('results');p.replaceChildren();el('h2','Input or computation error',p);el('p',e.message,p,'error');}};
+$('save').onclick=()=>{if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='SoilScreen_repair_result.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};reset();
+</script></body></html>

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "exhaustive_target_budget_cases": 1500,
+  "ui_checks": 7,
+  "synthetic_example_80pct": {
+    "pct": 80,
+    "total": 6,
+    "required": 5,
+    "oracle": 5,
+    "routes": {
+      "coarse": {
+        "first": 9,
+        "lastFail": 8,
+        "stable": 9
+      },
+      "fine": {
+        "first": 5,
+        "lastFail": 4,
+        "stable": 5
+      }
+    }
+  },
+  "browser_errors": [],
+  "external_requests": []
+}

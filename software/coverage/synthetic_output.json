@@ -1,0 +1,64 @@
+{
+  "target_percent": 80,
+  "declared_metal_count": 8,
+  "calibration_records": 30,
+  "all_in_acquired": 39,
+  "all_in_at_best_case": 48,
+  "all_in_at_worst_case_resolution": 50,
+  "all_in_at_executed_cap": 45,
+  "frame": 20,
+  "measured": 9,
+  "unmeasured": 11,
+  "remaining_capacity": 6,
+  "minimum_observed_metal_count": 2,
+  "lower_recovery_fractions": [
+    "3/14",
+    "4/15",
+    "2/13",
+    "3/14",
+    "5/16",
+    "3/14",
+    "2/13",
+    "4/15"
+  ],
+  "per_metal_certified": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "per_metal_absence": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "joint_positive_certificate": false,
+  "best_case_additional_for_joint_positive": 9,
+  "worst_case_additional_for_each_pass_or_absence": 11,
+  "positive_certificate_possible_under_cap": false,
+  "worst_case_resolution_under_cap": false,
+  "minimum_added_total_cap_slots_best_case": 3,
+  "minimum_added_total_cap_slots_worst_case": 5,
+  "group_capacity": [
+    {
+      "group": "A",
+      "unknown": 5,
+      "available": 2
+    },
+    {
+      "group": "B",
+      "unknown": 6,
+      "available": 4
+    }
+  ],
+  "scope": "fixed binary flags; arbitrary unseen flags; counts of distinct panels, not monetary cost, safety or calibrated probability; best case is not a prediction; worst case allows certified absence. Ledger assumes disjoint calibration and evaluation panels and no repeated panel counts. Counts at best/worst cases need additional cap slots if indicated."
+}

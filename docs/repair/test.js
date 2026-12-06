@@ -1,0 +1,12 @@
+'use strict';
+const {parseCSV,prepare,solve,detail,select}=require('./repair.js');const assert=require('node:assert/strict');const fs=require('node:fs');
+let seed=19;const rand=n=>{seed=(1664525*seed+1013904223)>>>0;return seed%n;};let checks=0;
+function brute(data,cap,goal,budget,mode){const p=prepare(data,cap,goal),arr=[],ref=select(p,p.gs.map(g=>g.cap),budget);for(let i=1;i<(1<<p.n);i++){let mask=BigInt(i),d=detail(p,mask);if(d.counts.some(k=>k<1)||d.hits.some((v,j)=>v<p.quotas[j]))continue;if(mode==='policy'&&select(p,d.caps,d.B)!==mask)continue;if(mode==='swap'){if(ref===null||d.B!==budget||d.E!==0)continue;let s=0;for(const r of data.rec)if((mask>>BigInt(r.i)&1n)&&!(ref>>BigInt(r.i)&1n))s++;arr.push(s);}else arr.push([d.B,d.E,d.A]);}if(mode==='swap')return arr.length?Math.min(...arr):null;const seen=new Map(arr.map(a=>[a.join(','),a]));return [...seen.values()].filter(a=>![...seen.values()].some(b=>b.join(',')!==a.join(',')&&b.every((v,j)=>v<=a[j]))).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);}
+for(let k=0;k<160;k++){
+ const n=4+rand(5),g=2+rand(2),cap=1+rand(3),goal=[50,80,100][rand(3)];let s='id,group,score,target_X,target_Y\n';for(let i=0;i<n;i++)s+=`r${i},g${i%g},${rand(8)},${i===0?1:rand(2)},${i===1?1:rand(2)}\n`;const d=parseCSV(s),p=prepare(d,cap,goal),b=p.m+rand(p.gs.reduce((a,x)=>a+x.cap,0)-p.m+1);
+ for(const mode of ['ideal','policy','swap']){const r=solve(d,{cap,goal,budget:b,mode});const z=brute(d,cap,goal,b,mode);if(mode==='swap')assert.equal(r.swaps??null,z);else assert.deepEqual(r.frontier.map(x=>[x.B,x.E,x.A]),z);checks++;}
+}
+const blind=solve(parseCSV('id,group,score\na,A,1\nb,B,2'),{cap:1,goal:80,budget:2});assert.equal(blind.status,'CANDIDATE_ONLY');assert.equal(blind.candidate.ids.length,2);assert(!('frontier' in blind));checks++;
+assert.equal(solve(parseCSV(fs.readFileSync('template.csv','utf8')),{cap:1,goal:80,budget:5,mode:'ideal',limit:1}).status,'HOLD');checks++;
+if(process.argv[2]){const d=parseCSV(fs.readFileSync(process.argv[2],'utf8'));for(const [mode,expect] of [['ideal',[[24,1,2],[25,1,1]]],['policy',[[29,2,3]]]]){const r=solve(d,{cap:2,goal:80,budget:30,mode});assert.equal(r.status,'EXACT_REFERENCE');assert.deepEqual(r.frontier.map(x=>[x.B,x.E,x.A]),expect);checks++;}const r=solve(d,{cap:3,goal:80,budget:24,mode:'swap'});assert.equal(r.swaps,4);checks++;}
+console.log(JSON.stringify({checks,exhaustive_small_frames:160,primary_fixture:!!process.argv[2],status:'PASS'}));

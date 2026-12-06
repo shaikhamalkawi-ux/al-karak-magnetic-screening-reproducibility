@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "AR_XRF unique Ap IDs": true,
+    "CRC IE_GSI_GEMAS_Geochemistry_Agricultural_Grazing_Land_Soil_EU_WGS84.zip": true,
+    "CRC Mendeley_Yunfu_Magnetic_53_samples.xlsx": true,
+    "GEMAS 1985 Ap matched IDs": true,
+    "GEMAS 2097 original primary": true,
+    "GEMAS archive entries": true,
+    "GEMAS assay and target counts": true,
+    "GEMAS final 1974": true,
+    "GEMAS finite magnetic score": true,
+    "GEMAS historical displayed results": true,
+    "GEMAS historical result counts": true,
+    "GEMAS one metadata mismatch": true,
+    "GEMAS positive complete chemicals": true,
+    "GEMAS random displayed result": true,
+    "GEMAS source Ap counts": true,
+    "GEMAS ten matched simultaneous zeros": true,
+    "MMI unique Ap IDs": true,
+    "Yunfu 53 unique": true,
+    "Yunfu group sizes": true,
+    "Yunfu header East": true,
+    "Yunfu header North": true,
+    "Yunfu header South": true,
+    "Yunfu historical curve": true,
+    "Yunfu historical random at 33": true,
+    "Yunfu metal-level at 33": true,
+    "Yunfu sheet names": true,
+    "hash IE_GSI_GEMAS_Geochemistry_Agricultural_Grazing_Land_Soil_EU_WGS84.zip": true,
+    "hash Mendeley_Yunfu_Magnetic_53_samples.xlsx": true
+  },
+  "gemas_lineage": {
+    "AR_XRF_dbf_records": 2113,
+    "AR_XRF_valid_Ap": 2108,
+    "MMI_dbf_records": 2128,
+    "MMI_valid_Ap": 1985,
+    "common_Ap_ids": 1985,
+    "double_zero_excluded": 10,
+    "excluded_from_R19R18_primary": 123,
+    "final_n": 1974,
+    "join_fields": [
+      "COUNTRY",
+      "C_ID",
+      "TYPE_",
+      "TYPE2",
+      "XCOO",
+      "YCOO",
+      "XLAEA",
+      "YLAEA",
+      "ALT",
+      "SOILTYPE",
+      "SOILCLASS",
+      "PH_CACL2"
+    ],
+    "magnetic_boundary_tie_count": 1,
+    "metadata_matched": 1984
+  },
+  "scope": "Reconstruction of historical headline outcomes, not original R19R20 package, not prospective or independent new data.",
+  "source_sha256": {
+    "IE_GSI_GEMAS_Geochemistry_Agricultural_Grazing_Land_Soil_EU_WGS84.zip": "5d12bc896f2899ed405d1f41bec7a6648febb5d5ffc5de9ab9da8db14786f9b4",
+    "Mendeley_Yunfu_Magnetic_53_samples.xlsx": "14e848baa0bb1303b99579c7628290ff976a088e3caa0796ee1e9732a7ae8d2c"
+  },
+  "source_zip_crc": {
+    "IE_GSI_GEMAS_Geochemistry_Agricultural_Grazing_Land_Soil_EU_WGS84.zip": {
+      "entries": 24,
+      "pass": true
+    },
+    "Mendeley_Yunfu_Magnetic_53_samples.xlsx": {
+      "entries": 19,
+      "pass": true
+    }
+  },
+  "tie_bound_direct_rank_checks": 105
+}

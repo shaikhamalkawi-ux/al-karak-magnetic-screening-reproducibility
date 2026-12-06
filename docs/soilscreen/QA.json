@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 10224,
+  "brute_force_scenarios": 180,
+  "browser_errors": [],
+  "external_requests": []
+}

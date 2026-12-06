@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "gemas_primary_source_field_matches": 23067,
+  "gemas_exact_json_byte_identical": true,
+  "gemas_small_exhaustive_checks": 799,
+  "gemas_pair_transpositions": 30,
+  "S1_browser_checks": {
+    "lite": 10224,
+    "geographic": 2280,
+    "probability": 22076,
+    "target_budget_cases": 1500,
+    "target_budget_ui_checks": 7
+  },
+  "S2_exhaustive_and_fail_closed_checks": 482,
+  "S3_cli_example_byte_match": true,
+  "S3_browser_parity_cases": 300,
+  "S3_browser_parity_fields": 4800,
+  "S3_UI_and_invalid_input": "PASS",
+  "portal_mobile": "PASS",
+  "browser_errors": [],
+  "external_requests": [],
+  "public_hosting": "not verified; Pages activation required"
+}

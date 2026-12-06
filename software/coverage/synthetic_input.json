@@ -1,0 +1,28 @@
+{
+  "target_percent": 80,
+  "groups": [
+    {
+      "group": "A",
+      "n": 10,
+      "cap": 7,
+      "measured": 5
+    },
+    {
+      "group": "B",
+      "n": 10,
+      "cap": 8,
+      "measured": 4
+    }
+  ],
+  "observed_hits": [
+    3,
+    4,
+    2,
+    3,
+    5,
+    3,
+    2,
+    4
+  ],
+  "calibration_records": 30
+}

@@ -1,3 +1,21 @@
+# Current author-review research software — R19R18
+
+**Magnetic Soil Screening under Limited Chemical Assays: Plan Feasibility, Repair and Evidence Sufficiency.**
+
+[Public application portal source](docs/index.html) · [Online SoilScreen portal (GitHub Pages deployment required)](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/) · [Release guide](docs/R19R18_PUBLIC_RELEASE.md) · [Verification record](docs/R19R18_PUBLIC_QA.json)
+
+- [SoilScreen Lite](docs/soilscreen/) — original adopted S1 browser planner, synthetic data and tests.
+- [SoilScreen Repair](docs/repair/) — original adopted S2 browser solver and tests.
+- [Coverage calculator](docs/coverage/index.html) — browser adaptation; [original S3 Python implementation and example](software/coverage/).
+- [Open GEMAS source ledger](data/gemas/) and [exact 301-assay probability-bound replay](code/r19r18/) (2097 primary records; conditional retrospective result).
+- [R19R20 reconstructed external-evidence replay](research/r19r20_reconstruction/) — separate research extension, not the adopted manuscript.
+
+For immediate offline use, download the self-contained HTML files and open them in a browser. The online Pages address above is a deployment target until public hosting is verified. Uploaded CSVs are processed locally; examples are synthetic. The public numerical inputs are source-attributed. Controlled-access data, unpublished R19R21 results, and private source workbooks are not released. The public subset does not reproduce every result of the controlled multi-archive study.
+
+Verify the new public subset with `sha256sum -c PUBLIC_R19R18_SHA256SUMS.txt`. The older reproducibility materials and their history are retained below.
+
+---
+
 # Al-Karak soil magnetic screening — open numerical data and reproduction
 
 This repository supports the pre-submission article *Prioritizing Soil Sites When Chemical Testing Is Limited: A Tie-Aware Decision Audit of Field and Laboratory Magnetic Rankings in Al-Karak, Jordan* (current author-review version EP14R6; original paired-budget decision-results baseline EP14R3, source-level public data release EP14R4, and high-first feasibility analysis EP14R5; 25 November 2026).

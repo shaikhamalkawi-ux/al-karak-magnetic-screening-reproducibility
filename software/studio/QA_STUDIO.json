@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": {
+    "planner_scalar": 10258,
+    "planner_curve": 11104,
+    "joint": 740,
+    "coverage": 4800,
+    "repair_browser_parity": 84,
+    "ui": 34,
+    "exports": 13,
+    "privacy": 3
+  },
+  "total_checks": 27036,
+  "planner_scenarios": 100,
+  "coverage_scenarios": 300,
+  "repair_mode_scenarios": 84,
+  "browser_errors": [],
+  "external_requests": [],
+  "scope": "Synthetic implementation and browser parity tests, not scientific field validation"
+}

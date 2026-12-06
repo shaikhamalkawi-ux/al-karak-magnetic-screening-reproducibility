@@ -2,7 +2,7 @@
 
 **Magnetic Soil Screening under Limited Chemical Assays: Plan Feasibility, Repair and Evidence Sufficiency.**
 
-[Public application portal source](docs/index.html) · [Open the online HTML SoilScreen application](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/) · [Release guide](docs/R19R18_PUBLIC_RELEASE.md) · [Verification record](docs/R19R18_PUBLIC_QA.json)
+[SoilScreen Studio 2.0 source](software/studio/) · [Open SoilScreen Studio 2.0 — interactive HTML application](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/) · [Release guide](docs/R19R18_PUBLIC_RELEASE.md) · [Verification record](docs/R19R18_PUBLIC_QA.json)
 
 - [SoilScreen Lite](docs/soilscreen/) — original adopted S1 browser planner, synthetic data and tests.
 - [SoilScreen Repair](docs/repair/) — original adopted S2 browser solver and tests.
@@ -10,9 +10,9 @@
 - [Open GEMAS source ledger](data/gemas/) and [exact 301-assay probability-bound replay](code/r19r18/) (2097 primary records; conditional retrospective result).
 - [R19R20 reconstructed external-evidence replay](research/r19r20_reconstruction/) — separate research extension, not the adopted manuscript.
 
-For immediate offline use, download the self-contained HTML files and open them in a browser. GitHub Pages build and deployment completed successfully on 6 December 2026 ([deployment record](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/actions/runs/47641476585)). HTML/CSS/JavaScript provide the browser interface; Python is retained for scientific reproduction and verification. The pinned software release and its verification manifest are unchanged. Uploaded CSVs are processed locally; examples are synthetic. The public numerical inputs are source-attributed. Controlled-access data, unpublished R19R21 results, and private source workbooks are not released. The public subset does not reproduce every result of the controlled multi-archive study.
+For immediate offline use, download the self-contained HTML files and open them in a browser. GitHub Pages build and deployment completed successfully on 6 December 2026 ([deployment record](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/actions/runs/47641476585)). HTML/CSS/JavaScript provide the browser interface; Python is retained for scientific reproduction and verification. The original scientific software remains pinned at commit `e326bdeb187398be6a3360da8ec5f845107d0178`; Studio 2.0 combines the unchanged numerical engines into a dashboard with all-objective comparisons, charts, repair witnesses, evidence counts and CSV/JSON/print exports. See [Studio verification](software/studio/QA_STUDIO.json) (27,036 synthetic implementation checks). The previous landing page remains available at [legacy portal](docs/legacy_portal.html). Uploaded CSVs are processed locally; examples are synthetic. The public numerical inputs are source-attributed. Controlled-access data, unpublished R19R21 results, and private source workbooks are not released. The public subset does not reproduce every result of the controlled multi-archive study.
 
-Verify the new public subset with `sha256sum -c PUBLIC_R19R18_SHA256SUMS.txt`. The older reproducibility materials and their history are retained below.
+Verify the current public subset with `sha256sum -c PUBLIC_R19R18_SHA256SUMS.txt` and Studio 2.0 with `sha256sum -c STUDIO_2_0_SHA256SUMS.txt`. The older reproducibility materials and their history are retained below.
 
 ---
 

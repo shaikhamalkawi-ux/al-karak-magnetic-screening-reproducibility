@@ -1,6 +1,8 @@
-# Current author-review research software — R19R18
+# Research software and supporting materials
 
-**Magnetic Soil Screening under Limited Chemical Assays: Plan Feasibility, Repair and Evidence Sufficiency.**
+**Magnetic Soil Screening under Chemical Assay Constraints: Feasibility, Plan Repair and Recovery Certification.**
+
+[Decision guide and supporting-materials map](docs/SCREENING_DECISION_GUIDE.md) explains the four decision tasks and directs readers to the existing software and reproductions.
 
 [SoilScreen Studio 2.0 source](software/studio/) · [Open SoilScreen Studio 2.0 — interactive HTML application](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/) · [Release guide](docs/R19R18_PUBLIC_RELEASE.md) · [Verification record](docs/R19R18_PUBLIC_QA.json)
 

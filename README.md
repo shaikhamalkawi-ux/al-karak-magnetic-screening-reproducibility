@@ -1,5 +1,7 @@
 # Research software and supporting materials
 
+**Start here — guided application with Excel downloads:** [Open SoilScreen Guided](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/guided/). [Worked examples (.xlsx)](docs/guided/SoilScreen_Worked_Examples.xlsx) · [Blank template (.xlsx)](docs/guided/SoilScreen_Blank_Template.xlsx) · [User guide](docs/guided/README.md). The examples include the historical Amazon-79 fixed-reference comparison and synthetic cases. No Python required.
+
 **Magnetic Soil Screening under Chemical Assay Constraints: Feasibility, Plan Repair and Recovery Certification.**
 
 [Decision guide and supporting-materials map](docs/SCREENING_DECISION_GUIDE.md) explains the four decision tasks and directs readers to the existing software and reproductions.

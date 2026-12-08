@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Local browser implementation and XLSX round-trip verification, not human usability or field validation",
+  "previous_guided_commit": "0643e2156b2ff8be460109f05d7e8737144b93f2",
+  "regression_checks": 431,
+  "excel_roundtrip_checks": 436,
+  "amazon_excel_bound_comparisons": 400,
+  "engines": "unchanged",
+  "source": "Amazon EC12 derived fixed-reference example; Demetrio & Brown (2024), DOI 10.5281/zenodo.13344265, CC BY 4.0",
+  "sha256": {
+    "index.html": "09a060891bcd0542a9d9fefa2d95134a3174fc36f9ea5f6e366ab55913bd702e",
+    "SoilScreen_Worked_Examples.xlsx": "d562a1c061025c655f019b7156f142abc9a035c2b8a7fab11a35949a328a3cb4",
+    "SoilScreen_Blank_Template.xlsx": "b1ee5874e349e396fa2cfc65cd606e3369aeae7ceef4ede6bc4b0b9f27dc1de3"
+  },
+  "readme_checksum_repair": "Root README.md documentation checksum synchronized; no scientific files or numerical engines changed."
+}

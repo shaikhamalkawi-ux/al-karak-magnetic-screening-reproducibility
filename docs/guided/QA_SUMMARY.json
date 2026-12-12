@@ -1,117 +1,35 @@
 {
-  "checks": [
-    {
-      "test": "HTML document initialized from its exact local bytes in offline Chromium (direct file:// navigation restricted by environment)",
-      "pass": true
-    },
-    {
-      "test": "English visible text",
-      "pass": true
-    },
-    {
-      "test": "offline download SoilScreen_Worked_Examples.xlsx",
-      "pass": true
-    },
-    {
-      "test": "English workbook SoilScreen_Worked_Examples.xlsx",
-      "pass": true
-    },
-    {
-      "test": "offline download SoilScreen_Blank_Template.xlsx",
-      "pass": true
-    },
-    {
-      "test": "English workbook SoilScreen_Blank_Template.xlsx",
-      "pass": true
-    },
-    {
-      "test": "evaluation opens with example",
-      "pass": true
-    },
-    {
-      "test": "Amazon 35 below goal",
-      "pass": true
-    },
-    {
-      "test": "Amazon exact known-chemistry 25",
-      "pass": true
-    },
-    {
-      "test": "Amazon 36 meets goal",
-      "pass": true
-    },
-    {
-      "test": "Amazon 36 persistent min",
-      "pass": true
-    },
-    {
-      "test": "Excel Amazon import",
-      "pass": true
-    },
-    {
-      "test": "Excel Amazon replay",
-      "pass": true
-    },
-    {
-      "test": "repair task",
-      "pass": true
-    },
-    {
-      "test": "Excel repair import",
-      "pass": true
-    },
-    {
-      "test": "Excel repair calculation",
-      "pass": true
-    },
-    {
-      "test": "unresolved evidence",
-      "pass": true
-    },
-    {
-      "test": "boundary certificate",
-      "pass": true
-    },
-    {
-      "test": "evidence worksheet import",
-      "pass": true
-    },
-    {
-      "test": "manual assumption confirmation retained",
-      "pass": true
-    },
-    {
-      "test": "Excel evidence boundary replay",
-      "pass": true
-    },
-    {
-      "test": "evidence report export",
-      "pass": true
-    },
-    {
-      "test": "advanced mode available",
-      "pass": true
-    },
-    {
-      "test": "returns to guided mode",
-      "pass": true
-    },
-    {
-      "test": "mobile page no horizontal overflow",
-      "pass": true
-    },
-    {
-      "test": "no page errors",
-      "pass": true
-    },
-    {
-      "test": "no HTTP requests during offline workflow",
-      "pass": true
-    }
-  ],
-  "passed": 27,
-  "total": 27,
-  "scope": "27 Chromium checks using the complete HTML in an offline browser context. Direct file:// navigation was blocked by this test environment; no external runtime dependency or network request was observed. GitHub Pages deployment is separately verified.",
-  "core_script_equivalence": "Original core script matches after replacement of 16 unused Arabic-localization arguments by English placeholders; all numerical logic unchanged.",
-  "amazon_fixture_equivalence": "Embedded Amazon CSV literal is unchanged."
+  "checks": {
+    "local_file_navigation": "BLOCKED_BY_ENVIRONMENT: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/alkark24_work/app/SoilScreen_English.html",
+    "english_visible": true,
+    "selection_default": true,
+    "SoilScreen_Worked_Examples.xlsx_bytes": true,
+    "SoilScreen_Blank_Template.xlsx_bytes": true,
+    "gemas_static": true,
+    "amazon35_fail": true,
+    "amazon36_pass": true,
+    "amazon_exact_ratio": true,
+    "ratio_export": true,
+    "list_export": true,
+    "group_ratio_withheld": true,
+    "excel_amazon_replay": true,
+    "repair_example": true,
+    "evidence_boundary": true,
+    "excel_evidence_boundary": true,
+    "engine_duplicate": true,
+    "engine_missing": true,
+    "engine_invalid_flag": true,
+    "engine_oversize": true,
+    "engine_zero": true,
+    "engine_tie": true,
+    "engine_repair_hold": true,
+    "engine_invalid_capacity": true,
+    "no_page_errors": true,
+    "no_HTTP": true
+  },
+  "passed_boolean_checks": 25,
+  "page_errors": [],
+  "http_requests": [],
+  "sha256": "d3cd12b154b06e3625112b6556921c546ea13336b366a5ca41787c34d0e25854",
+  "scope": "Offline Chromium workflow and original engines; direct file URL subject to environment policy."
 }

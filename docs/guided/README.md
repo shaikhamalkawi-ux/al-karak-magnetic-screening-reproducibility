@@ -1,23 +1,21 @@
-# SoilScreen Guided — Excel starter files
+# SoilScreen Guided — English edition
 
-[Open the guided app](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/guided/). Use the two Excel download buttons, even in the offline HTML copy. Direct source downloads: [worked examples](SoilScreen_Worked_Examples.xlsx) and [blank template](SoilScreen_Blank_Template.xlsx).
+Open the standalone HTML in a modern browser, or use the hosted [guided application](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/guided/). No server, installation or internet connection is needed for calculations or the two embedded Excel downloads. External source and documentation links require connectivity.
 
-## Use the examples
-1. Choose the task before uploading the workbook.
-2. Download and open the worked examples in Excel. Read the Read_me sheet. Upload the workbook to the guided application.
-3. Select the appropriate data sheet. Suggested settings load for the exact bundled examples; review the mapping and budget. Reference evaluation requires manual confirmation of complete fixed flags.
-4. Calculate and export a laboratory list or report. Do not upload Read_me as data.
+## Quick start
+1. Download the filled Excel examples or a blank template.
+2. Choose one of four decisions: sample selection, reference evaluation, plan repair, or acquired-evidence checking.
+3. Upload the matching worksheet, confirm its columns and assumptions, calculate, and export the results. The worked examples load automatically when you choose a task.
 
-| Sheet | Scope | Settings and expected result |
-|---|---|---|
-| Select_12 | Synthetic | Unrestricted, four panels; B02, B03, B01, B04. Candidate list only. |
-| Amazon_79 | Historical source-derived | Unrestricted, goal 80%, 36 panels: Cu/Ni/Pb 14/16 each, Zn 15/16, distinct targets 25/31. At 35, union 24/31 and joint goal fails. |
-| Repair_7 | Synthetic | Cap 1, goal 80%, budget 5: no feasible reference repair within budget; 6 panels are needed. |
-| Compare_12 | Synthetic | Compare coarse/fine routes, 4 panels, group quotas. |
+## Workbook sheets
+- Select_12, Compare_12, Repair_7: original synthetic reference exercises.
+- Amazon_79: historical open-source topsoil reference; 35 panels fail, 36 meet the joint target; unrestricted known-chemistry minimum 25.
+- Evidence_example and Evidence_boundary: synthetic evidence cases, including h=8, u=2 at 80%.
+- Research_Benchmarks: explanatory historical findings, not input data.
+- Blank template: Select_data, Evaluate_data, Repair_data, Evidence_data.
 
-The Amazon data are relabelled, derived fixed target indicators and magnetic scores, not raw chemistry or precise locations. Source: Demetrio & Brown (2024), https://doi.org/10.5281/zenodo.13344265, CC BY 4.0. EC12 retrospective four-metal scope retained. Archived zeros, unresolved site clustering and calibration limitations retained.
+## Research scope
+The English edition retains the existing Studio numerical engines, adds an S36 complete-reference cardinality lower bound with a verified feasible witness (exact only when the bounds meet), and adds strict literal-value evidence-table import. The research library describes locked Al-Karak, Amman, GEMAS, Amazon, Whidbey, and acquired-evidence results. It does not implement new spatial policies or the simultaneous random-reference probability engine. The latter remains an independent Python replay. Historical reference performance is not prospective validation. No manuscript, research data or locked numerical findings were changed.
 
-## Use your own data
-Fill Select_data, Evaluate_data or Repair_data in the blank template. Keep unique text identifiers (including leading zeros), numerical scores and a single header row. Use literal values, not Excel formulas or dates. Choose Not used for an unused optional group column. Complete reference target columns must be binary 0/1 flags; they are not metal concentrations. Remove unused target columns or their mappings. For unknown chemistry, Select samples only. Check evidence uses the separate acquired-panel input screen. Uploads and calculations remain local in the browser. The original numerical engines and all manuscript results are unchanged.
-
-QA: 431 inherited browser regression checks and 436 Excel round-trip checks passed, including 400 comparisons of historical Amazon recovery bounds at all budgets after Excel import. These are implementation checks, not human usability or prospective field validation. See QA_SUMMARY.json and SHA256SUMS.txt.
+## Verification
+27/27 browser workflow checks passed in offline Chromium with no HTTP requests and no page errors. The test environment blocks direct file:// navigation; the exact HTML was initialized in the offline browser. The original numerical core is unchanged except for unused legacy localization arguments. Embedded XLSX downloads were compared byte-for-byte with the workbook files. See QA_SUMMARY.json.

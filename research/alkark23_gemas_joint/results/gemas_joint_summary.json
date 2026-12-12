@@ -1,0 +1,117 @@
+{
+  "N": 2097,
+  "admission": {
+    "PRIMARY": 2097,
+    "ZERO_PAIR_SENSITIVITY_ONLY": 11,
+    "EXCLUDE_BLANK_ID": 5
+  },
+  "target_order": [
+    "MN",
+    "CU",
+    "NI",
+    "ZN",
+    "PB",
+    "D"
+  ],
+  "totals": [
+    419,
+    419,
+    419,
+    419,
+    419,
+    946
+  ],
+  "required": [
+    336,
+    336,
+    336,
+    336,
+    336,
+    757
+  ],
+  "chemical_cutoff_separation": {
+    "MN": {
+      "lowest_target": "7901517769/10000000",
+      "highest_nontarget": "7897133513/10000000"
+    },
+    "CU": {
+      "lowest_target": "270312113/10000000",
+      "highest_nontarget": "1350577141/50000000"
+    },
+    "NI": {
+      "lowest_target": "3107597603/100000000",
+      "highest_nontarget": "1551847327/50000000"
+    },
+    "ZN": {
+      "lowest_target": "3562458841/50000000",
+      "highest_nontarget": "3553584149/50000000"
+    },
+    "PB": {
+      "lowest_target": "1332955681/50000000",
+      "highest_nontarget": "666192609/25000000"
+    }
+  },
+  "lower_bound": 757,
+  "witness_size": 757,
+  "witness_hits": [
+    381,
+    389,
+    373,
+    380,
+    383,
+    757
+  ],
+  "magnetic_minimum": 1386,
+  "previous_count": {
+    "k": 1385,
+    "score": "136503/1000000",
+    "tie_size": 1,
+    "tie_take": 1,
+    "MN_lower": 362,
+    "CU_lower": 338,
+    "NI_lower": 340,
+    "ZN_lower": 352,
+    "PB_lower": 351,
+    "D_lower": 756,
+    "MN_upper": 362,
+    "CU_upper": 338,
+    "NI_upper": 340,
+    "ZN_upper": 352,
+    "PB_upper": 351,
+    "D_upper": 756,
+    "pass": 0
+  },
+  "minimum_count": {
+    "k": 1386,
+    "score": "6818169/50000000",
+    "tie_size": 1,
+    "tie_take": 1,
+    "MN_lower": 362,
+    "CU_lower": 338,
+    "NI_lower": 340,
+    "ZN_lower": 352,
+    "PB_lower": 352,
+    "D_lower": 757,
+    "MN_upper": 362,
+    "CU_upper": 338,
+    "NI_upper": 340,
+    "ZN_upper": 352,
+    "PB_upper": 352,
+    "D_upper": 757,
+    "pass": 1
+  },
+  "persistent_minimum": 1386,
+  "gap": 629,
+  "mean_parity_existing": 269,
+  "hits_at_301": [
+    126,
+    114,
+    100,
+    98,
+    120,
+    215
+  ],
+  "independent_curve_endpoint_checks": 25164,
+  "witness_checks": 6,
+  "zero_chemical_boundary_ties": true
+}

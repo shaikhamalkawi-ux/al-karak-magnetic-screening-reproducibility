@@ -1,0 +1,7 @@
+{
+  "states": 596,
+  "completion_prefix_evaluations": 191156,
+  "capacity_comparisons": 3592,
+  "status": "PASS",
+  "scope": "two-metal fixed binary indicators, all unseen vectors, small synthetic frames; no historical replay"
+}

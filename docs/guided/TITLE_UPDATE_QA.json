@@ -1,0 +1,30 @@
+{
+  "scope": "Presentation-only research-title update; numerical engines and embedded examples unchanged. Historical QA_SUMMARY.json applies to the original app bytes.",
+  "baseline_sha256": "d3cd12b154b06e3625112b6556921c546ea13336b366a5ca41787c34d0e25854",
+  "updated_sha256": "d5292f21d2fe36bb1446f81326d83c6c068899522cf48d7d966f95eea87fdb62",
+  "checks": {
+    "script_blocks_byte_identical": true,
+    "inverse_edit_recovers_original": true,
+    "title_exact": true,
+    "embedded_workbooks_byte_identical": true,
+    "title_text_exact": true,
+    "title_visible_desktop": true,
+    "browser_tab_title": true,
+    "default_selection": true,
+    "amazon_35_fails": true,
+    "amazon_36_passes": true,
+    "SoilScreen_Worked_Examples.xlsx_download_exact": true,
+    "SoilScreen_Blank_Template.xlsx_download_exact": true,
+    "evidence_boundary": true,
+    "title_visible_mobile": true,
+    "no_page_errors": true,
+    "no_network_requests": true
+  },
+  "browser": {
+    "engine": "144.0.7559.96",
+    "errors": [],
+    "http_requests": [],
+    "direct_file_navigation": "BLOCKED_BY_ENVIRONMENT: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/alkark28_SoilScreen_Title_Update/index.html",
+    "loaded_from": "exact HTML via set_content"
+  }
+}

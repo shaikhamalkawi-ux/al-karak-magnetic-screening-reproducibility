@@ -1,8 +1,14 @@
-# Research software and supporting materials
+# Magnetic Soil Screening under Chemical Assay Constraints: Joint Target Recovery and Mathematical Certification
+
+Research software and public reproducibility materials. Start with [SoilScreen Guided (English)](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/guided/) or download [index.html](docs/guided/index.html), [worked examples](docs/guided/SoilScreen_Worked_Examples.xlsx) and the [blank template](docs/guided/SoilScreen_Blank_Template.xlsx). The current numerical application is the alkark24 English edition; [user guide](docs/guided/README.md) and [QA record](docs/guided/QA_SUMMARY.json). The HTML and workbooks are unchanged from the pinned release [454c191cc5fb](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/tree/454c191cc5fbf5a29f31be022440c9bb98126caa/docs/guided). The recorded checks used an offline browser; direct file navigation and the current live deployment were not verified in that environment.
+
+For S34–S36 and the exact GEMAS joint minimum, use the [pinned public replay kit](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/tree/454c191cc5fbf5a29f31be022440c9bb98126caa/research/alkark24_open_replay). The kit includes source attribution, scripts, reference outputs and witness checks. It selectively reproduces public-source results, not every controlled historical input. Earlier applications, methods and release records are preserved. The data-specific reuse terms do not constitute a blanket software license; confirm reuse permissions with the rights holders. No private manuscripts or restricted source materials are included in this update.
+
+## Historical software and release records
 
 **Start here — guided application with Excel downloads:** [Open SoilScreen Guided](https://shaikhamalkawi-ux.github.io/al-karak-magnetic-screening-reproducibility/guided/). [Worked examples (.xlsx)](docs/guided/SoilScreen_Worked_Examples.xlsx) · [Blank template (.xlsx)](docs/guided/SoilScreen_Blank_Template.xlsx) · [User guide](docs/guided/README.md). The examples include the historical Amazon-79 fixed-reference comparison and synthetic cases. No Python required.
 
-**Magnetic Soil Screening under Chemical Assay Constraints: Feasibility, Plan Repair and Recovery Certification.**
+**Earlier working title:** Magnetic Soil Screening under Chemical Assay Constraints: Feasibility, Plan Repair and Recovery Certification.
 
 [Decision guide and supporting-materials map](docs/SCREENING_DECISION_GUIDE.md) explains the four decision tasks and directs readers to the existing software and reproductions.
 
@@ -14,7 +20,7 @@
 - [Open GEMAS source ledger](data/gemas/) and [exact 301-assay probability-bound replay](code/r19r18/) (2097 primary records; conditional retrospective result).
 - [R19R20 reconstructed external-evidence replay](research/r19r20_reconstruction/) — separate research extension, not the adopted manuscript.
 
-For immediate offline use, download the self-contained HTML files and open them in a browser. GitHub Pages build and deployment completed successfully on 6 December 2026 ([deployment record](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/actions/runs/47641476585)). HTML/CSS/JavaScript provide the browser interface; Python is retained for scientific reproduction and verification. The original scientific software remains pinned at commit `e326bdeb187398be6a3360da8ec5f845107d0178`; Studio 2.0 combines the unchanged numerical engines into a dashboard with all-objective comparisons, charts, repair witnesses, evidence counts and CSV/JSON/print exports. See [Studio verification](software/studio/QA_STUDIO.json) (27,036 synthetic implementation checks). The previous landing page remains available at [legacy portal](docs/legacy_portal.html). Uploaded CSVs are processed locally; examples are synthetic. The public numerical inputs are source-attributed. Controlled-access data, unpublished R19R21 results, and private source workbooks are not released. The public subset does not reproduce every result of the controlled multi-archive study.
+For immediate offline use, download the self-contained HTML files and open them in a browser. GitHub Pages build and deployment completed successfully on 6 December 2026 ([deployment record](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/actions/runs/47641476585)). HTML/CSS/JavaScript provide the browser interface; Python is retained for scientific reproduction and verification. The original scientific software remains pinned at commit `e326bdeb187398be6a3360da8ec5f845107d0178`; Studio 2.0 combines the unchanged numerical engines into a dashboard with all-objective comparisons, charts, repair witnesses, evidence counts and CSV/JSON/print exports. See [Studio verification](software/studio/QA_STUDIO.json) (27,036 synthetic implementation checks). The previous landing page remains available at [legacy portal](docs/legacy_portal.html). Uploaded CSVs are processed locally; the older examples were synthetic. The current guided edition also includes a historical Amazon reference. The public numerical inputs are source-attributed. Controlled-access data, unpublished R19R21 results, and private source workbooks are not released. The public subset does not reproduce every result of the controlled multi-archive study.
 
 Verify the current public subset with `sha256sum -c PUBLIC_R19R18_SHA256SUMS.txt` and Studio 2.0 with `sha256sum -c STUDIO_2_0_SHA256SUMS.txt`. The older reproducibility materials and their history are retained below.
 
@@ -22,7 +28,7 @@ Verify the current public subset with `sha256sum -c PUBLIC_R19R18_SHA256SUMS.txt
 
 # Al-Karak soil magnetic screening — open numerical data and reproduction
 
-This repository supports the pre-submission article *Prioritizing Soil Sites When Chemical Testing Is Limited: A Tie-Aware Decision Audit of Field and Laboratory Magnetic Rankings in Al-Karak, Jordan* (current author-review version EP14R6; original paired-budget decision-results baseline EP14R3, source-level public data release EP14R4, and high-first feasibility analysis EP14R5; 25 November 2026).
+This historical section documented the earlier pre-submission article *Prioritizing Soil Sites When Chemical Testing Is Limited: A Tie-Aware Decision Audit of Field and Laboratory Magnetic Rankings in Al-Karak, Jordan* (current author-review version EP14R6; original paired-budget decision-results baseline EP14R3, source-level public data release EP14R4, and high-first feasibility analysis EP14R5; 25 November 2026).
 
 
 **Immutable analysis-data snapshot:** [commit `a3d2a2f9ffa04da3f951211d9f59e046b3424eba`](https://github.com/shaikhamalkawi-ux/al-karak-magnetic-screening-reproducibility/tree/a3d2a2f9ffa04da3f951211d9f59e046b3424eba). The pinned source-data commit contains the open numerical observations; it predates the subsequently added high-first policy-class code in EP14R6. The EP14R3 paired-budget results and seven source-replayed tables have not changed. This Git commit is a fixed reproducibility reference, not a Zenodo DOI.
@@ -63,7 +69,7 @@ For the top-23 recorded zinc target: field MS2D ranking has a strict all-rule pr
 
 The original project report abstract says AAS; its Section 3.2.6 and the peer-reviewed article of El-Hasan and Lataifeh (2013), DOI 10.1007/s12665-012-2058-4, document **PerkinElmer ELAN 9000 ICP-MS**. The current methods follow the detailed report and publication. The original instrument export unit, complete dilution history and historical ×1250 processing factor are not independently metrologically certified.
 
-**The journal-template article and supplementary PDFs are not posted to GitHub.** The research article has not been submitted or accepted.
+**The journal-template article and supplementary PDFs are not posted to GitHub.** Publication status must be confirmed separately from these historical release records.
 
 [Source replay audit](docs/SITE_LEVEL_REPLAY_CERTIFICATE.md) · [Data availability](SOURCE_DISCLOSURE.md) · [EP14R3 analysis](docs/EP14R3_RESULTS_AND_METHOD.md) · [Reviewer instructions](docs/REVIEWER_REPRODUCTION.md)
 
